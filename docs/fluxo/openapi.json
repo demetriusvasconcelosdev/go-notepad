@@ -1,0 +1,265 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Notas em SQLite",
+    "description": "Crie uma nota de viagem, liste o caderno e recupere a nota pelo ID. Atualize o conteúdo e exclua o registro."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/notes": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Criar registro",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "e8912ba6-484d-4ccf-8e31-85fc5d7f5df6",
+                  "title": "Viagem",
+                  "content": "Conferir horários",
+                  "created_at": "2026-12-22T20:01:03.494770815Z"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Viagem",
+                "content": "Conferir horários"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Listar registros",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "content": {
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "id": "e8912ba6-484d-4ccf-8e31-85fc5d7f5df6",
+                    "title": "Viagem",
+                    "content": "Conferir horários",
+                    "created_at": "2026-12-22T20:01:03.494770815Z"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "e8912ba6-484d-4ccf-8e31-85fc5d7f5df6",
+                  "title": "Viagem",
+                  "content": "Conferir horários",
+                  "created_at": "2026-12-22T20:01:03.494770815Z"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Atualizar dados",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "e8912ba6-484d-4ccf-8e31-85fc5d7f5df6",
+                  "title": "Viagem",
+                  "content": "Conferir horários",
+                  "created_at": "2026-12-22T20:01:03.494770815Z"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Viagem",
+                "content": "Conferir horários"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Remover registro",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
